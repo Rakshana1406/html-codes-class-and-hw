@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar System</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-repeat: no-repeat;
+            background-size: cover;
+            color: red;
+            text-align: center;
+            flex-direction: column;
+             background: linear-gradient(to right, #FFDEE9, #B5FFFC);
+        }
+        h1 {
+            font-size: 3rem;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            animation: glow 1.5s infinite alternate;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(255, 255, 255, 0.8); }
+            to { text-shadow: 0 0 20px rgba(255, 255, 255, 1); }
+        }
+        p {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            animation: fadeIn 2s ease-in-out;
+        }
+        .start-btn {
+            font-size: 1.5rem;
+            padding: 10px 20px;
+            border: none;
+            background-color: yellow;
+            color: black;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.3s;
+            animation: bounce 1.5s infinite alternate;
+        }
+        .start-btn:hover {
+            transform: scale(1.1);
+            background-color: orange;
+        }
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-5px); }
+        }
+        img {
+            width: 50%;
+            max-width: 400px;
+            border-radius: 10px;
+            animation: fadeInZoom 2s ease-in-out;
+        }
+        @keyframes fadeInZoom {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to the Solar System</h1>
+    <img src="https://th.bing.com/th/id/OIP.3HeGF5xxuhV5xIOOwsd_cgHaEK?w=333&h=187&c=8&rs=1&qlt=90&o=6&pid=3.1&rm=2">
+    <p style="color:blue">Explore the planets and their orbits around the Sun.</p>
+    <a href="C:\Users\rraka\OneDrive\Desktop\HTML\solar.html"><button class="start-btn">Start</button></a>
+</body>
+</html>

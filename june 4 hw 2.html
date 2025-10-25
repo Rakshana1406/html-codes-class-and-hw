@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mobile Billing System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff3e0;
+      text-align: center;
+      padding-top: 50px;
+    }
+    .box {
+      background-color: #ffffff;
+      padding: 25px;
+      width: 450px;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, button {
+      padding: 10px;
+      margin: 12px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #ff9800;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #fb8c00;
+    }
+    .plan-guide {
+      font-size: 15px;
+      background-color: #ffe0b2;
+      padding: 10px;
+      border-radius: 6px;
+      margin-top: 15px;
+      text-align: left;
+    }
+    .output {
+      background-color: #e1f5fe;
+      padding: 15px;
+      border-radius: 6px;
+      margin-top: 15px;
+      font-size: 16px;
+      text-align: left;
+    }
+    .label {
+      font-weight: bold;
+      color: #0277bd;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>📱 Mobile Plan Selector</h2>
+
+  <input type="text" id="planCode" placeholder="Enter Plan Code (A-D)" maxlength="1">
+  <button onclick="showPlan()">Show Details</button>
+
+  <div class="plan-guide">
+    <strong>Available Plans:</strong><br>
+    A – Basic Plan ($10, 1 GB/month)<br>
+    B – Standard Plan ($20, 5 GB/month)<br>
+    C – Premium Plan ($30, 15 GB/month)<br>
+    D – Unlimited Plan ($50, Unlimited)
+  </div>
+
+  <div id="planDetails" class="output"></div>
+</div>
+
+<script>
+  function showPlan() {
+    let code = document.getElementById("planCode").value.toUpperCase();
+    let planName = "", price = "", data = "";
+    let valid = true;
+
+    switch (code) {
+      case "A":
+        planName = "Basic Plan";
+        price = "$10";
+        data = "1 GB/month";
+        break;
+      case "B":
+        planName = "Standard Plan";
+        price = "$20";
+        data = "5 GB/month";
+        break;
+      case "C":
+        planName = "Premium Plan";
+        price = "$30";
+        data = "15 GB/month";
+        break;
+      case "D":
+        planName = "Unlimited Plan";
+        price = "$50";
+        data = "Unlimited";
+        break;
+      default:
+        valid = false;
+    }
+
+    if (valid) {
+      document.getElementById("planDetails").innerHTML = `
+        <div><span class="label">Plan Name:</span> ${planName}</div>
+        <div><span class="label">Price:</span> ${price}</div>
+        <div><span class="label">Data Limit:</span> ${data}</div>
+      `;
+    } else {
+      document.getElementById("planDetails").innerHTML = `
+        ❌ <strong>Invalid Plan Code.</strong> Please enter A, B, C, or D.
+      `;
+    }
+  }
+</script>
+
+</body>
+</html>

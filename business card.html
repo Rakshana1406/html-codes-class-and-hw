@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Business Card</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js" crossorigin="anonymous"></script>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background:whitesmoke;
+            padding: 20px;
+        }
+        .card {
+            display: inline-block;
+            position: relative;
+            width: 370px;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            overflow: hidden;
+        }
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+        .badge {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            background: #ff3b3b;
+            color: white;
+            padding: 10px 20px;
+            font-weight: bold;
+            border-radius: 5px;
+            transform: rotate(-10deg);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            font-size: 14px;
+        }
+        .company-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 30px;
+        }
+        .tagline {
+            font-size: 14px;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+        .cta-button {
+            display: inline-block;
+            background: #ff3b3b;
+            color: white;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+        .cta-button:hover {
+            background: #e62e2e;
+            box-shadow: 0 0 12px rgba(255, 59, 59, 0.7);
+        }
+        .social-icons {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+        }
+        .social-icons a {
+            display: inline-block;
+            margin: 0 10px;
+            color: white;
+            font-size: 22px;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        .social-icons a:hover {
+            color: #ff3b3b;
+            transform: scale(1.2);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 400px) {
+            .card {
+                width: 100%;
+                padding: 15px;
+            }
+            .company-name {
+                font-size: 22px;
+            }
+            .social-icons a {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="badge">Exclusive </div>
+        <div class="company-name">RedTech Solutions</div>
+        <p class="tagline">Bringing Future Innovations Today</p>
+        <a href="https://www.redtech.com" class="cta-button" target="_blank">Discover More</a>
+        <div class="social-icons">
+            <a href="https://x.com/redtechnet"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.linkedin.com/company/redtech-solutions/"><i class="fab fa-linkedin"></i></a>
+            <a href="https://www.youtube.com/@redtechtut"><i class="fab fa-youtube"></i></a>
+        </div>
+    </div>
+</body>
+</html>

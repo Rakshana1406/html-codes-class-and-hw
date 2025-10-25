@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>E-Commerce Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color:#ff9999;
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .section-box {
+      background-color:#f0e68c ;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+    h2 {
+      color: #ff004f;
+    }
+  </style>
+</head>
+<body>
+  <div class="container mt-5">
+    <h1 class="text-center mb-5">✨ E-Commerce Dashboard </h1>
+
+    <div class="section-box">
+      <h2>1. Available Products</h2>
+    </div>
+
+    <div class="section-box">
+      <h2>2. Product Names</h2>
+    </div>
+
+    <div class="section-box">
+      <h2>3. Most Expensive Product</h2>
+    </div>
+
+    <div class="section-box">
+      <h2>4. Out of Stock?</h2>
+    </div>
+
+    <div class="section-box">
+      <h2>5. All Priced Below $2000?</h2>
+    </div>
+
+    <div class="section-box">
+      <h2>6. Comma-Separated Product Names</h2>
+    </div>
+
+    <div class="section-box">
+      <h2>7. Grouped by Category</h2>
+    </div>
+
+    <div class="section-box">
+      <h2>8. In-Stock Electronics Sorted by Price</h2>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      { pID: "P201", pName: "Smartphone", pCategory: "Electronics", pStock: 3, price: 18000 },
+      { pID: "P202", pName: "Bluetooth Speaker", pCategory: "Electronics", pStock: 5, price: 3500 },
+      { pID: "P203", pName: "Office Chair", pCategory: "Furniture", pStock: 2, price: 7000 },
+      { pID: "P204", pName: "T-Shirt", pCategory: "Clothing", pStock: 10, price: 800 },
+      { pID: "P205", pName: "Notebook", pCategory: "Stationery", pStock: 0, price: 150 },
+      { pID: "P206", pName: "Gaming Mouse", pCategory: "Electronics", pStock: 4, price: 2500 },
+      { pID: "P207", pName: "Water Bottle", pCategory: "Kitchen", pStock: 0, price: 300 }
+    ];
+
+    // 1. Available products (stock > 0)
+    const available = products.filter(p => p.pStock > 0);
+    console.log("1. Available Products:", available);
+
+    // 2. Product Names
+    const productNames = products.map(p => p.pName);
+    console.log("2. Product Names:", productNames);
+
+    // 3. Most Expensive Product
+    const mostExpensive = products.reduce((max, p) => (p.price > max.price ? p : max), products[0]);
+    console.log("3. Most Expensive Product:", mostExpensive);
+
+    // 4. Any Product Out of Stock?
+    const outOfStock = products.some(p => p.pStock === 0);
+    console.log("4. Any product out of stock?", outOfStock);
+
+    // 5. All Products Below $2000?
+    const allBelow2000 = products.every(p => p.price < 2000);
+    console.log("5. All products priced below $2000?", allBelow2000);
+
+    // 6. Comma-Separated Product Names
+    const commaNames = productNames.join(", ");
+    console.log("6. Comma-separated product names:", commaNames);
+
+    // 7. Group by Category
+    const groupedByCategory = products.reduce((grouped, product) => {
+      const category = product.pCategory;
+      if (!grouped[category]) {
+        grouped[category] = [];
+      }
+      grouped[category].push(product);
+      return grouped;
+    }, {});
+    console.log("7. Grouped by Category:", groupedByCategory);
+
+    // 8. In-stock Electronics sorted by price
+    const sortedElectronics = products
+      .filter(p => p.pStock > 0 && p.pCategory === "Electronics")
+      .sort((a, b) => a.price - b.price)
+      .map(p => p.pName);
+    console.log("8. In-stock Electronics (sorted by price):", sortedElectronics);
+  </script>
+</body>
+</html>

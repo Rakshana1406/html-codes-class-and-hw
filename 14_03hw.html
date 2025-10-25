@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Info></title>
+</head>
+<marquee behavior="scroll" direction="left">
+<head><h1 style="color:brown">Employee Registration Form</h1></head>
+</marquee>
+<body style="background-color:bisque">
+<form method="post" enctype="multipart/form-data">
+<h4><label for="name">Name:</label></h4>
+<input type="text" id="name" name="name" required><br><br>
+<h4><label for="email">E-Mail:</label><h4>
+<input type="email" id="email" name="email" required><br><br>
+<h4><label for="no">Phone number:</label></h4>
+<input type="number" id="number" name="number" required><br><Br>
+<head><h4>Gender:</h4></head>
+<input type="radio" id="n1" name="gender" value="Female">Female
+<input type="radio" id="n2" name="gender" value="Male">Male
+<input type="radio" id="n3" name="gender" value="Others">Others
+<br><br>
+<h4><label for="skill">Skills:</label></h4>
+<input type="checkbox" name="skill" value="Python">Python
+<input type="checkbox" name="skill" value="JavaScript">JavaScript
+<input type="checkbox" name="skill" value="Java">Java
+<input type="checkbox" name="skill" value="C++">C++
+<br><br>
+<h4><label for="department">Department:</label></h4>
+<select id="department" name="department">
+<option value="HR">HR</option>
+<option value="IT">IT</option>
+<option value="Finance">Finance</option>
+<option value="Marketing">Marketing</option>
+</select>
+<br><br>
+<h4><label for="file">Profile Photo:</label></h4>
+<input type="file" id="file" name="file">
+<br><br>
+<h4><label for="dob">Date of joining:</label></h4><br>
+<input type="date" id="doj" name="doj"><b><br>
+<br><br>
+<input type="Submit" value="Submit">
+</form>
+</body>
+</html>

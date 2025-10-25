@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CSS images</title>
+</head>
+<style>
+.flex-container{
+display:flex;
+height:200px;
+background:yellow;
+/flex-direction:row;row-reverse,column-reverse,column-reverse,row,column/
+/flex-wrap:wrap;wrap,nowrap,wrap-reverse/
+/flex-flow:row wrap;direction+wrap/
+/justify-content:space-evenly;flex-start,flex-end,space-around,space-between,space-evenly/
+/align-items:baseline;  vertically aligns-center,flex-start,flex-end,stretch,baseline/
+/align-content:center;/
+
+}
+
+.flex-container>div{
+background-color:grey;
+margin:10px;
+padding:10px;
+font-size:40px;
+width:200px;
+flex-direction:row;
+text-align:center;
+
+}
+@media(max-width:800px)
+{
+.flex-container{
+flex-direction:column;
+}
+}
+
+</style>
+
+
+<body>
+<div class="flex-container">
+<div style="align-self:center;"> A </div>
+<div style="order:1"> B </div>
+<div style="order:4"> C </div>
+<div style="order:5"> D </div>
+<div style="order:3"> E </div>
+</div>
+
+<div class="flex-container">
+<div style="align-self:center"> G </div>
+<div style="flex-shrink:4"> H </div>
+<div style="flex-basis:200px"> I</div>
+<div style="flex-shrink:8"> J</div>
+<div style="flex-grow:10"> K </div>
+</div>
+<div> division outside the flex</div>
+</body>
+</html>

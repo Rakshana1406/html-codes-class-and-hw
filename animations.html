@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Animations</title>
+<style>
+img{
+animation:tomandjerryanimate 1s infinite;
+animation-duration:5s;
+animation-iteration-count:5;
+animation-delay:3s;
+animation-timing-function:ease-out;
+animation-direction:reverse;/*normal,reverse,alternate,alternate-reverse*/
+animation-fill-mode:forwards;/*none,forwards,backwards,both*/
+}
+@keyframes tomandjerryanimate
+{
+0%{transform: translateY(0) scale(1);}
+50%{transform: translateY(50px) scale(2);}
+100%{transform: translateY(0) scale(3);}
+/*<!--0%{transform: translateY(0);}
+50%{transform: translateY(-20px);}
+100%{transform: translateY(0);}
+0%{transform: translateX(0) rotate(90deg);}
+50%{transform: translateX(50px) rotate(180deg);}
+100%{transform: translateX(0) rotate(360deg);}-->*/
+}
+</style>
+</head>
+<body style="text-align:center">
+<h2>Animations</h2>
+<img src="https://th.bing.com/th/id/OIP.c7aitOlZp-HgzdqazkiTJAHaHa?w=195&h=196&c=7&r=0&o=5&pid=1.7" alt="tomandjerry">
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home Light Switch</title>
+    <h2 style="text-align:center">Smart Home Light Control</h2>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            height: 100%;
+        }
+        .container {
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 1s ease;
+            background: #2c3e50; /* Dark Blue when off */
+        }
+        #toggle:checked + .container {
+            background: #f39c12; /* Warm Orange when on */
+        }
+        .light-bulb {
+            width: 100px;
+            height: 100px;
+            background: #222;
+            border-radius: 50%;
+            box-shadow: 0 0 15px #000;
+            transition: background 1s ease, box-shadow 1s ease;
+        }
+        #toggle:checked + .container .light-bulb {
+            background: #ffeb3b;
+            box-shadow: 0 0 50px #ffeb3b;
+        }
+        /* Hide default checkbox */
+        #toggle {
+            display: none;
+        }
+        .switch-label {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #444;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        #toggle:checked + .container .switch-label {
+            background: #ffeb3b;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <input type="checkbox" id="toggle">
+    <div class="container">
+        <div class="light-bulb"></div>
+        <label for="toggle" class="switch-label">Switch</label>
+    </div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online Store Discount Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color:#ffe4e1;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .store-box {
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 350px;
+      text-align: center;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .output {
+      background-color: #e0f7fa;
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="store-box">
+  <h2>🛍️ Online Store Checkout</h2>
+  <img src="https://images.pexels.com/photos/555237/pexels-photo-555237.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260" alt="Shopping Image">
+  <script>
+    let customerName = "Rakshana";
+    let cartTotal = 120;
+    let discount = 0;
+    let finalPrice;
+
+    if (cartTotal >= 100) {
+      discount = 0.20;
+    } else if (cartTotal >= 50) {
+      discount = 0.10;
+    } else {
+      discount = 0;
+    }
+
+    finalPrice = cartTotal - (cartTotal * discount);
+
+    document.write(`<div class="output">
+      <p><strong>Customer:</strong> ${customerName}</p>
+      <p><strong>Cart Total:</strong> ₹${cartTotal}</p>
+      <p><strong>Discount Applied:</strong> ${discount * 100}%</p>
+      <p><strong>Final Price:</strong> ₹${finalPrice.toFixed(2)}</p>
+    </div>`);
+  </script>
+</div>
+
+</body>
+</html>

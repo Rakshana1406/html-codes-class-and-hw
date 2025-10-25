@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Interactive Box Game</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      margin-top: 60px;
+      background-color: #f4f4f4;
+    }
+
+    #gameBox {
+      width: 100px;
+      height: 100px;
+      background-color: #777;
+      margin: 40px auto;
+      transition: all 0.3s ease;
+    }
+
+    .highlight {
+      border: 4px solid yellow;
+    }
+
+    .large {
+      width: 200px !important;
+      height: 200px !important;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎮 Interactive Box Game</h1>
+  <p>Click to toggle size | Hover adds yellow border | Press r/g/b to change color</p>
+
+  <div id="gameBox"></div>
+
+  <script>
+    const gameBox = document.getElementById("gameBox");
+
+    // Toggle size on click
+    gameBox.addEventListener("click", () => {
+      gameBox.classList.toggle("large");
+    });
+
+    // Highlight on mouseover
+    gameBox.addEventListener("mouseover", () => {
+      gameBox.classList.add("highlight");
+    });
+
+    // Remove highlight on mouseout
+    gameBox.addEventListener("mouseout", () => {
+      gameBox.classList.remove("highlight");
+    });
+
+    // Keydown to change background color
+    document.addEventListener("keydown", (event) => {
+      const key = event.key.toLowerCase();
+      if (key === "r") {
+        gameBox.style.backgroundColor = "red";
+      } else if (key === "g") {
+        gameBox.style.backgroundColor = "green";
+      } else if (key === "b") {
+        gameBox.style.backgroundColor = "blue";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<!--html>
+<head>
+<title> Local Storage </title>
+</head>
+<body>
+<h2> Local Storage </h2>
+<script>
+localStorage.setItem("name", "Archana");
+localStorage.removeItem('name');
+let nameValue = localStorage.getItem('name');
+console.log(nameValue);
+</script>
+</body>
+</html>
+
+
+<html>
+<head>
+<title> Local Storage </title>
+</head>
+<body>
+<h2> Local Storage </h2>
+<input type="type" id="t1" placeholder="Enter username">
+<button id="b1" onclick="setName()">Set </button>
+<button id="b2" onclick="getName()">Get Item </button>
+<p id="p1"></p>
+<script>
+function setName()
+{
+const username = document.getElementById("t1").value;
+if(username !== " ")
+{
+localStorage.setItem("UN", username);
+alert("Item Saved !!!");
+}
+}
+function getName()
+{
+const name = localStorage.getItem('UN');
+document.getElementById("p1").textContent = "Username = "+name;
+}
+
+</script>
+</body>
+</html>
+
+<html>
+<head>
+<title> Local Storage </title>
+</head>
+<body>
+<h2> Local Storage for non-string data </h2>
+<script>
+let userdetails={"name":"Rakshana","course":"bsc","age":18}
+
+            localStorage.setItem("username",JSON.stringify(userdetails)); //stringfy : converts to string
+
+            let value=JSON.parse(localStorage.getItem("username")) // parse : converts to objects
+
+            console.log(value.name)
+			console.log(value.course)
+            console.log(value.age)
+</script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Local & Session Storage</title>
+</head>
+<body>
+<div>
+  <h2>Local Storage</h2>
+  <input type="text" id="t1" placeholder="Enter username">
+  <button onclick="setLocalName()">Set</button>
+  <button onclick="getLocalName()">Get Item</button>
+  <p id="p1"></p>
+</div>
+
+<div>
+  <h2>Session Storage</h2>
+  <input type="text" id="t2" placeholder="Enter username">
+  <button onclick="setSessionName()">Set</button>
+  <button onclick="getSessionName()">Get Item</button>
+  <p id="p2"></p>
+</div>
+
+<script>
+  // Local Storage Functions
+  function setLocalName() {
+    const username = document.getElementById("t1").value.trim();
+    if (username !== "") {
+      localStorage.setItem("UN", username);
+      alert("Local Storage: Item Saved!");
+    } else {
+      alert("Please enter a valid username.");
+    }
+  }
+
+  function getLocalName() {
+    const name = localStorage.getItem("UN");
+    document.getElementById("p1").textContent = "Local Username = " + name;
+  }
+
+  // Session Storage Functions
+  function setSessionName() {
+    const userName = document.getElementById("t2").value.trim();
+    if (userName !== "") {
+      sessionStorage.setItem("sessionUN", userName);
+      alert("Session Storage: Item Saved!");
+    } else {
+      alert("Please enter a valid username.");
+    }
+  }
+
+  function getSessionName() {
+    const name = sessionStorage.getItem("sessionUN");
+    document.getElementById("p2").textContent = "Session Username = " + name;
+  }
+</script>
+</body>
+</html-->
+
+<html>
+<head>
+  <title>API</title>
+</head>
+<body>
+  <h2>Fetch API Example</h2>
+  <button onclick="fetchUserInfo()">Fetch Users</button>
+  <div style="background-color: aqua; padding: 10px; margin-top: 10px;" id="div1">
+  </div>
+
+  <script>
+    function fetchUserInfo() {
+      fetch('https://jsonplaceholder.typicode.com/users')
+        .then(response => {
+          if (!response.ok) {
+            throw new Error("Network Error........");
+          }
+          return response.json();
+        })
+        .then(data => {
+          const userlist = document.getElementById("div1");
+          userlist.innerHTML = ""; // Clear previous content
+          const ul = document.createElement('ul');
+
+          data.forEach(user => {
+            const li = document.createElement('li');
+            li.textContent = user.name;
+            ul.appendChild(li);
+          });
+
+          userlist.appendChild(ul);
+        })
+        .catch(error => {
+          document.getElementById("div1").textContent = error.message;
+        });
+    }
+  </script>
+</body>
+</html>
+ Spread - upair and expand it : const arr=[1,2];
+ 
+ Rest - collect remaining values :
+ function sum(...nums){
+ return nums.reduce(a,b)=>a+b,0);
+}
+
+Optional chaining - allows to you to safety access the property of the object
+
+console.log(user?,"address",city) #chennai
+
+import/export - split your code into multiply files

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title> TIMER </title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" 
+rel="stylesheet">
+</head>
+<body class="bg-warming">
+<h2 class="bg-primary">Timer in Java Script</h2>
+<script>
+let count = 5;
+function showTimer()
+{
+
+console.log(count);
+count--;
+if (count<0)
+{
+clearInterval(timer);
+console.log("Time is up!!!");
+}
+}
+
+let timer = setInterval(showTimer,1000); //showTimer is function referene//
+
+
+</script>
+<h2 class="bg-primary">setTimeout and clearTimeout</h2>
+
+<button class="btn btn-success m-3" id="b1"onclick="startTimer()">Start</button>
+<button class="btn btn-info m-3" id="b2"onclick="cancelTimer()">Cancel</button>
+<br><br>
+<p id="p1" style="background-color:beige;" class="p-3 m-3"></p>
+<script>
+let timerId;
+function startTimer()
+{
+document.getElementById("p1").textContent="Wait!!!!!";
+timerId=setTimeout(function(){document.getElementById("p1").textContent="⏰Received a message after 6 seconds";},6000);
+}
+function cancelTimer()
+{
+clearTimeout(timerId);
+document.getElementById("p1").textContent="❌timer cancelled!!";
+}
+</script>
+
+</body>
+</html>

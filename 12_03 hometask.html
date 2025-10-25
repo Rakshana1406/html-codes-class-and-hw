@@ -1,0 +1,37 @@
+<html>
+<body style="background-color:lightpink;">
+<head><h1>Online Appointment Form</h1></head>
+<form>
+<fieldset>
+<legend><h2>User information</h2></legend>
+<label for="age">Age:</label><br>
+<input type="number" min="1" max="80"><br><br>
+<label for="dob">Date of Birth:</label><br>
+<input type="date" id="dob" name="dob"><b><br>
+<label for="app">Appointment date and time:</label><br>
+<input type="datetime-local" id="app" name="app" min="2025-03-13" max="2025-03-31"><b><br>
+<label for="bm">Birth Month:</label><br>
+<input type="month" id="bm" name="bm"><br><br>
+<label for="sl">Satisfaction level:</label><br>
+<input type="range" id="sl" name="sl" min="1" max="10"><br><br>
+<label for="sf">Search field:</label><br>
+<input type="search" id="sf" name="sf"><br><br>
+<head>Select your Country:</head><br>
+<select>
+    <option value="india">INDIA</option>
+    <option value="am">AMERICA</option>
+    <option value="af">AFRICA</option>
+	<option value="ch">CHINA</option>
+	<option value="jp">JAPAN</option>
+	<option value="it">ITALY</option>
+</select><br><br>
+<button type="submit" value="Submit" onclick="alert('form submitted successfully')">Submit</button>	
+<input type="reset" value="RESET">
+<button type="disabled" disabled>Disabled</button>
+<button type="autofocus">Autofocus</button>
+</fieldset>
+</form>
+</body>
+</html>	
+
+

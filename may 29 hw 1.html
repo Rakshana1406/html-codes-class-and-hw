@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShopZone - Products</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">ShopZone</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Cart</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Breadcrumb -->
+<nav class="container my-3" aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="#">Home</a></li>
+    <li class="breadcrumb-item"><a href="#">Products</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Electronics</li>
+  </ol>
+</nav>
+
+<!-- Main Content -->
+<div class="container">
+  <div class="row">
+    <!-- Sidebar -->
+    <div class="col-md-3 mb-4">
+      <div class="list-group">
+        <a href="#" class="list-group-item list-group-item-action">All Products</a>
+        <a href="#" class="list-group-item list-group-item-action active" aria-current="true">Electronics</a>
+        <a href="#" class="list-group-item list-group-item-action">Clothing</a>
+        <a href="#" class="list-group-item list-group-item-action">Home Appliances</a>
+        <a href="#" class="list-group-item list-group-item-action">Sports</a>
+      </div>
+    </div>
+
+    <!-- Product Listings -->
+    <div class="col-md-9">
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+
+        <!-- Product Card 1 -->
+        <div class="col">
+          <div class="card h-100">
+            <img src="https://th.bing.com/th/id/R.74bafc21d31ce80647b11d6fb60c38cc?rik=0wu6Hibd%2bV4JMQ&riu=http%3a%2f%2fwww.greycoder.com%2fwp-content%2fuploads%2f2013%2f05%2fphone-android-smartphone.jpg&ehk=HiGma0X96xrZ95xJ65obM0U65%2fJ29SHAVQJNJvLDNs8%3d&risl=&pid=ImgRaw&r=0" class="card-img-top" alt="Smartphone">
+            <div class="card-body">
+              <h5 class="card-title">Smartphone A1</h5>
+              <p class="card-text">₹14,999 - 64GB, Dual Camera, 5G Ready</p>
+              <a href="#" class="btn btn-primary">Add to Cart</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Card 2 -->
+        <div class="col">
+          <div class="card h-100">
+            <img src="https://www.bing.com/th/id/OIP.JeoqTcgGIzGGYNf8H9rQsAHaE5?w=285&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2" class="card-img-top" alt="Laptop">
+            <div class="card-body">
+              <h5 class="card-title">Laptop Z5</h5>
+              <p class="card-text">₹49,999 - 8GB RAM, SSD, Intel i5</p>
+              <a href="#" class="btn btn-primary">Add to Cart</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Card 3 -->
+        <div class="col">
+          <div class="card h-100">
+            <img src="https://th.bing.com/th/id/OIP.Rm1EhVRgl-orrh87sYJK3AHaHa?w=155&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" class="card-img-top" alt="Smartwatch">
+            <div class="card-body">
+              <h5 class="card-title">Smartwatch X2</h5>
+              <p class="card-text">₹2,999 - Heart Monitor, Bluetooth</p>
+              <a href="#" class="btn btn-primary">Add to Cart</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

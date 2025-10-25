@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Access Control System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      text-align: center;
+      padding-top: 50px;
+    }
+    .box {
+      background-color: #e3f2fd;
+      padding: 20px;
+      width: 400px;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .details {
+      text-align: left;
+      margin-top: 15px;
+      font-size: 16px;
+    }
+    .status {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #0d47a1;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>🔒 Access Control System</h2>
+  <div class="details" id="conditions"></div>
+  <div class="status" id="accessResult"></div>
+</div>
+
+<script>
+  // Access condition variables
+  let hasValidID = true;
+  let isFullTime = false;
+  let hasSpecialAccess = true;
+  let isSuspended = false;
+
+  // Logic
+  let accessGranted = hasValidID && (isFullTime || hasSpecialAccess) && !isSuspended;
+
+  // Show condition details
+  document.getElementById("conditions").innerHTML = `
+    ✅ Valid ID: <strong>${hasValidID ? "Yes" : "No"}</strong><br>
+    🧑‍💼 Full-Time Employee: <strong>${isFullTime ? "Yes" : "No"}</strong><br>
+    🔐 Special Access: <strong>${hasSpecialAccess ? "Yes" : "No"}</strong><br>
+    🚫 Suspended: <strong>${isSuspended ? "Yes" : "No"}</strong>
+  `;
+
+  // Show access result
+  document.getElementById("accessResult").innerText =
+    accessGranted ? "✅ Access Granted" : "❌ Access Denied";
+</script>
+
+</body>
+</html>

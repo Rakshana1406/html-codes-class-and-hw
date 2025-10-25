@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Asynchronous</title>
+</head>
+<body style="background-color : bisque">
+<h2>Asynchronous</h2>
+<p id="p1"></p>
+<script>
+
+let promise = new Promise(function(resolve,reject){
+let success = true;
+setTimeout(()=>{
+if (success)
+{
+resolve("✅ Promise resolved");
+}
+else
+{
+reject("❌Promise rejected");
+}
+},3000;});
+)
+promise.then((message) => document.getElementById("p1").innerHTML = "THEN:"+message);
+promise.catch((error) => document.getElementById("p1").innerHTML = "CATCH:"+error);
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Travel Destination</title>
+  <style>
+    body {
+      font-family: Verdana, sans-serif;
+      background-color: #dda0dd ;
+      text-align: center;
+      padding: 20px;
+    }
+    .travel-box {
+      background-color: #fff3e0;
+      padding: 20px;
+      border-radius: 10px;
+      width: 400px;
+      margin: 0 auto;
+      box-shadow: 0 0 12px rgba(0,0,0,0.1);
+    }
+    img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #ff7043;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #ff5722;
+    }
+  </style>
+</head>
+<body>
+
+<div class="travel-box">
+  <h2>✈️ Explore a Travel Destination</h2>
+  <p id="description">Click the button to reveal a destination!</p>
+  <img id="destinationImage" src="https://th.bing.com/th/id/OIP.VcA1_3qqToZcJBAryIRCqgHaE3?rs=1&pid=ImgDetMain" alt="Destination">
+  <button onclick="revealDestination()">Reveal Destination</button>
+</div>
+
+<script>
+  function revealDestination() {
+    document.getElementById("description").innerText = "Bali, Indonesia – A paradise of beaches, rice terraces, temples, and tropical vibes.";
+    document.getElementById("destinationImage").src = "https://wallpapercave.com/wp/wp4037055.jpg";
+  }
+</script>
+
+</body>
+</html>

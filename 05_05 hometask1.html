@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Gadgets</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    header, footer {
+      background-color: #00ffff ; 
+      color: #9f00c5;
+      text-align: center;
+      padding: 16px;
+    }
+
+    nav {
+      background-color: #1cac78;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #fff;
+      padding: 14px 20px;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+    }
+
+    nav a:active {
+      color: #c154c1; 
+    }
+
+    .container {
+      display: flex;
+      padding: 20px;
+    }
+
+    .main-content {
+      flex: 3;
+      margin-right: 20px;
+    }
+
+    .sidebar {
+      flex: 1;
+      background-color: #f4f4f4;
+      padding: 16px;
+    }
+
+    .product-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .product-item {
+      background-color: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-item img {
+      width: 100%;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Tech Gadgets</h1>
+  </header>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Laptops</a>
+    <a href="#">Smartphones</a>
+    <a href="#">Accessories</a>
+    <a href="#">Contact</a>
+  </nav>
+
+  <div class="container">
+    <div class="main-content">
+      <h2>Latest in Tech</h2>
+      <p>Stay updated with the latest tech gadgets and innovations. Explore top-rated laptops, smartphones, and accessories from leading brands.</p>
+      <h3>Featured Gadgets</h3>
+      <div class="product-list">
+        <div class="product-item">
+          <img src="https://i.dell.com/sites/csimages/App-Merchandizing_Images/all/laptop-latitude-family-franchise-page-hero-module_1940x1440.png" alt="Laptop" />
+          <h4>SuperFast Laptop</h4>
+          <p>Unmatched speed and performance for all your needs.</p>
+        </div>
+        <div class="product-item">
+          <img src="https://th.bing.com/th/id/OIP.oOk19IY73yDATvjoRbOugAHaEH?w=313&h=180&c=7&r=0&o=5&pid=1.7" alt="Smartphone" />
+          <h4>Smartphone Pro</h4>
+          <p>Advanced features and sleek design. Your perfect companion.</p>
+        </div>
+        <div class="product-item">
+          <img src="https://th.bing.com/th/id/OIP.WglhFUIJD-C41w8vVWZwBQHaDh?w=314&h=166&c=7&r=0&o=5&pid=1.7" alt="Headphones" />
+          <h4>Noise Cancelling Headphones</h4>
+          <p>Block out the world with premium sound quality.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Best Sellers</a></li>
+        <li><a href="#">Tech News</a></li>
+        <li><a href="#">Gift Ideas</a></li>
+        <li><a href="#">Customer Reviews</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Tech Gadgets. All rights reserved.</p>
+  </footer>
+</body>
+</html>

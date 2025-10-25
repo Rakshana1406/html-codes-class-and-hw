@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sign-Up Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      padding: 50px;
+    }
+    form {
+      background: white;
+      max-width: 400px;
+      margin: auto;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px gray;
+    }
+    input {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      padding: 10px 20px;
+      background: green;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+    .message {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <form id="signupForm">
+    <h2>Sign Up</h2>
+    <label>Name:</label>
+    <input type="text" id="name" placeholder="Enter your name" required>
+
+    <label>Password:</label>
+    <input type="password" id="password" placeholder="At least 6 characters" required>
+
+    <button type="submit">Submit</button>
+
+    <div class="message" id="message"></div>
+  </form>
+
+  <script>
+    document.getElementById("signupForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const password = document.getElementById("password").value;
+      const messageDiv = document.getElementById("message");
+
+      if (name === "") {
+        messageDiv.textContent = "⚠️ Name cannot be empty.";
+        messageDiv.style.color = "red";
+      } else if (password.length < 6) {
+        messageDiv.textContent = "⚠️ Password must be at least 6 characters.";
+        messageDiv.style.color = "red";
+      } else {
+        messageDiv.textContent = "✅ Registration Successful!";
+        messageDiv.style.color = "green";
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hospital Waiting Room</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color:#00fa9a;
+      color: #cc00cc;
+      padding-top: 50px;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .container {
+      max-width: 600px;
+    }
+    .btn {
+      margin: 5px;
+    }
+    .queue-box {
+      background-color: rgba(255, 255, 255, 0.8);
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+    h2 {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container text-center">
+  <h2 class="mb-4">🏥 Hospital Waiting Room </h2>
+
+  <div>
+    <button class="btn btn-success" onclick="addPatient()"> Normal Patient</button>
+    <button class="btn btn-danger" onclick="addEmergency()"> Emergency Patient</button>
+    <button class="btn btn-primary" onclick="callNext()">Call Next Patient</button>
+    <button class="btn btn-warning" onclick="leaveFromEnd()">Last Patient Leaves</button>
+  </div>
+
+  <div class="queue-box mt-4">
+    <h4>Current Queue</h4>
+    <p id="queueList">No patients yet is admitted.</p>
+  </div>
+</div>
+
+<script>
+  let queue = [];
+
+  function updateQueueDisplay() {
+    const display = document.getElementById("queueList");
+    if (queue.length === 0) {
+      display.innerHTML = "<em>No patients in queue.</em>";
+    } else {
+      display.innerHTML = queue.map((p, i) => `${i + 1}. ${p}`).join("<br>");
+    }
+  }
+
+  function addPatient() {
+    const name = prompt("Enter patient's name:");
+    if (name) {
+      queue.push(name);
+      updateQueueDisplay();
+    }
+  }
+
+  function addEmergency() {
+    const name = prompt("Enter emergency patient's name:");
+    if (name) {
+      queue.unshift(name);
+      updateQueueDisplay();
+    }
+  }
+
+  function callNext() {
+    if (queue.length > 0) {
+      alert(`${queue.shift()} has been called to the doctor.`);
+    } else {
+      alert("No patients in the queue.");
+    }
+    updateQueueDisplay();
+  }
+
+  function leaveFromEnd() {
+    if (queue.length > 0) {
+      alert(`${queue.pop()} left the hospital.`);
+    } else {
+      alert("No patients to remove.");
+    }
+    updateQueueDisplay();
+  }
+
+  // Initial queue display
+  updateQueueDisplay();
+</script>
+
+</body>
+</html>

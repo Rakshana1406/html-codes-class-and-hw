@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Toggle Color Box</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      margin-top: 40px;
+      background-color: #f0f0f0;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #startBtn {
+      background-color: green;
+      color: white;
+    }
+
+    #stopBtn {
+      background-color: red;
+      color: white;
+    }
+
+    #colorBox {
+      width: 120px;
+      height: 120px;
+      background-color: #ccc;
+      margin: 30px auto;
+      border-radius: 10px;
+      transition: background-color 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎨 Toggle Color Box</h1>
+  <button class="btn" id="startBtn">Start</button>
+  <button class="btn" id="stopBtn">Stop</button>
+
+  <div id="colorBox"></div>
+
+  <script>
+    const colorBox = document.getElementById("colorBox");
+    let isListening = false;
+
+    function getRandomColor() {
+      const r = Math.floor(Math.random() * 256);
+      const g = Math.floor(Math.random() * 256);
+      const b = Math.floor(Math.random() * 256);
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    function changeColor() {
+      colorBox.style.backgroundColor = getRandomColor();
+    }
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      if (!isListening) {
+        colorBox.addEventListener("click", changeColor);
+        isListening = true;
+      }
+    });
+
+    document.getElementById("stopBtn").addEventListener("click", () => {
+      if (isListening) {
+        colorBox.removeEventListener("click", changeColor);
+        isListening = false;
+      }
+    });
+  </script>
+</body>
+</html>

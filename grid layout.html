@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Grid Layout</title>
+<style>
+img{
+  height: 100px;
+  width: 100px;
+ }   
+.grid-container
+{
+  display:grid;
+  grid-template-rows: 200px 200px;
+  grid-template-columns: 200px 200px 200px;
+  background-color:darkgrey;
+  padding: 20px;
+  gap:20px;/*row-gap,column-gap,and gap*/
+
+}
+.grid-container > div {
+  background-color:lightgrey;
+  border:1px solid black;
+  text-align: center;
+  font-size: 20px;
+  font-style: italic;
+}
+.grid-item {
+  grid-row:auto;
+}
+</style>
+</head>
+<body>
+    <h1 style="color:darkred;text-align:center">Favorite Actors</h1>
+  <div class="grid-container">
+    <div class="grid-item">
+      <h2>Vijay</h2>
+      <img src="https://th.bing.com/th/id/OIP.Y8hWCQuEZvXSF6ncGN9OKQHaEc?w=203&h=122&c=7&r=0&o=5&pid=1.7" alt="Vijay">
+    </div>
+    <div class="grid-item">
+      <h2>Ajith</h2>
+      <img src="https://th.bing.com/th/id/OIP.dkSrjo0n4RHLyWxZKZOMowHaEy?w=203&h=131&c=7&r=0&o=5&pid=1.7" alt="Ajith">
+    </div>
+    <div class="grid-item">
+      <h2>Suriya</h2>
+      <img src="https://th.bing.com/th/id/OIP.KqT1h7r6DKHzPmUcp4mQrgHaFj?w=203&h=152&c=7&r=0&o=5&pid=1.7" alt="Suriya">
+    </div>
+    <div class="grid-item">
+      <h2>Karthi</h2>
+      <img src="https://th.bing.com/th/id/OIP.oB0QMvRxiOOMg3r5DIv5XgHaFL?w=203&h=142&c=7&r=0&o=5&pid=1.7" alt="Karthi">
+    </div>
+    <div class="grid-item">
+      <h2>Vishal</h2>
+      <img src="https://th.bing.com/th/id/OIP.YHa56zkqmmM1wWAX_ddQbgHaEn?w=203&h=127&c=7&r=0&o=5&pid=1.7" alt="Vishal">
+    </div>
+    <div class="grid-item">
+      <h2>SK</h2>
+      <img src="https://th.bing.com/th/id/OIP.RNaajU1McGgpjY63d6V1lAHaEK?w=203&h=114&c=7&r=0&o=5&pid=1.7" alt="SK">
+    </div>
+    <div class="grid-item">
+      <h2>Simbu</h2>
+      <img src="https://th.bing.com/th/id/OIP.HaJuwdqP8mLjyS3cPYl2kQAAAA?w=184&h=184&c=7&r=0&o=5&pid=1.7" alt="Simbu">
+    </div>
+    <div class="grid-item">
+      <h2>Vikram</h2>
+      <img src="https://th.bing.com/th/id/OIP.yBKR-WYMHq3ycFlQI7yYCgHaLH?w=156&h=180&c=7&r=0&o=5&pid=1.7" alt="Vikram">
+    </div>
+    <div class="grid-item">
+      <h2>Arya</h2>
+      <img src="https://th.bing.com/th/id/OIP.z2vmOlwqW9yoFCbPnbXRGQHaJZ?w=203&h=257&c=7&r=0&o=5&pid=1.7" alt="Arya">
+    </div>
+    <div class="grid-item">
+      <h2>Ragava</h2>
+      <img src="https://media.assettype.com/freepressjournal/2023-04/b16cf9d2-83c1-4004-92cf-bf5e7ea57b98/Screenshot_2023_04_04_at_5_12_41_AM.png" alt="Ragava">
+    </div>
+    <div class="grid-item">
+      <h2>Arjun Das</h2>
+      <img src="https://imageory.clapnumber.com/albums/large/1606126935.ArjunDas.jpg" alt="Arjun Das">
+    </div>
+    <div class="grid-item">
+      <h2>Atharva</h2>
+      <img src="https://i.pinimg.com/736x/0d/10/26/0d1026493431c374155b82842492ea6d--actors-celebrities.jpg" alt="Atharva">
+    </div>
+  </div>
+</body>
+</html>

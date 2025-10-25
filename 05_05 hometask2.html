@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WanderWorld Travels</title>
+  <style>
+    :root {
+      --primary-color: #6BCB77;
+      --secondary-color: #4D96FF;
+      --bg-color: #f0f8ff;
+      --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      --font-size: 16px;
+      --text-color: #1e3d59;
+      --padding: 1rem;
+      --margin: 1rem;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-family);
+      font-size: var(--font-size);
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      transition: all 0.4s ease;
+    }
+
+    .theme-toggle {
+      display: none;
+    }
+
+    .wrapper {
+      --primary-color: #6BCB77;
+      --secondary-color: #4D96FF;
+      --bg-color: #f0f8ff;
+      --text-color: #1e3d59;
+      background-color: var(--bg-color);
+      background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .theme-toggle:checked ~ .wrapper {
+      --primary-color: #FFC93C;
+      --secondary-color: #F07B3F;
+      --bg-color: #fff5e1;
+      --text-color: #003049;
+      background-image: url('https://images.unsplash.com/photo-1518684079-46e7b5d4d384?auto=format&fit=crop&w=1600&q=80');
+    }
+
+    header {
+      background-color: var(--primary-color);
+      color: white;
+      text-align: center;
+      padding: var(--padding);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    nav {
+      background-color: var(--secondary-color);
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      padding: 0.5rem 0;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+
+    nav a:hover {
+      background-color: var(--primary-color);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: auto;
+      padding: var(--padding);
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      margin-top: var(--margin);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .container img {
+      width: 100%;
+      max-height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-top: 1rem;
+    }
+
+    .cta-button {
+      background-color: var(--secondary-color);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      margin-top: var(--margin);
+      font-size: 1rem;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: background 0.3s ease;
+    }
+
+    .cta-button:hover {
+      background-color: var(--primary-color);
+    }
+
+    footer {
+      background-color: var(--primary-color);
+      color: white;
+      text-align: center;
+      padding: var(--padding);
+      margin-top: var(--margin);
+    }
+
+    .switch-label {
+      display: inline-block;
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      background: var(--secondary-color);
+      color: white;
+      padding: 0.6rem 1rem;
+      font-size: 0.9rem;
+      font-weight: bold;
+      border-radius: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      user-select: none;
+      z-index: 10;
+    }
+
+    .switch-label:hover {
+      background: var(--primary-color);
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Theme Toggle -->
+  <input type="checkbox" id="themeToggle" class="theme-toggle" />
+  <label for="themeToggle" class="switch-label">Switch Theme</label>
+
+  <div class="wrapper">
+    <header>
+      <h1>WanderWorld Travels</h1>
+      <p>Your Gateway to Global Adventures</p>
+    </header>
+
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Destinations</a>
+      <a href="#">Packages</a>
+      <a href="#">Contact</a>
+    </nav>
+
+    <div class="container">
+      <h2>Explore the World with Us</h2>
+      <p>Discover exotic places, experience new cultures, and create unforgettable memories with WanderWorld Travels. From mountains to beaches, we bring the world to your feet.</p>
+
+      <h3>Popular Destinations</h3>
+      <ul>
+        <li>Paris – The City of Lights</li>
+        <li>Bali – Island of the Gods</li>
+        <li>Tokyo – A Fusion of Tradition and Technology</li>
+        <li>New York – The City That Never Sleeps</li>
+        <li>Swiss Alps – Heaven for Ski Lovers</li>
+      </ul>
+
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80" alt="Travel destination" />
+
+      <button class="cta-button">Book Your Journey</button>
+    </div>
+
+    <footer>
+      <p>&copy; 2025 WanderWorld Travels. All rights reserved.</p>
+    </footer>
+  </div>
+
+</body>
+</html>

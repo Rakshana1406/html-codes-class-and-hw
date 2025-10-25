@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!--\html>
+<head>
+  <title>Calculation</title>
+</head>
+<body>
+  <h2>Even or Odd</h2>
+
+  <label for="num">Number : </label>
+  <input type="number" id="n1" placeholder="Enter the Number">
+
+  <button type="button" onclick="Checknumber()">Check</button>
+
+  <div id="output"></div>
+
+  <script>
+    const EvenOddCheck = num => num % 2 === 0 ? "Even" : "Odd";
+
+    function Checknumber() {
+      const n = parseInt(document.getElementById("n1").value);
+      const result = EvenOddCheck(n);
+      document.getElementById("output").innerText = "The number is " + result;
+    }
+  </script>
+</body>
+</html>
+
+<html>
+<head>
+  <title>Calculation</title>
+</head>
+<body>
+  <h2>Largest Number</h2>
+
+  <label for="num">Number 1 : </label>
+  <input type="number" id="no1" placeholder="Enter the Number 1">
+  
+  <label for="num">Number 2 : </label>
+  <input type="number" id="no2" placeholder="Enter the Number 2">
+  
+  <label for="num">Number 3 : </label>
+  <input type="number" id="no3" placeholder="Enter the Number 3">
+
+  <button type="button" onclick="Checknumber()">Check</button>
+
+ <div id="output"></div>
+ <script>
+  
+  const lgnumber = function(n1,n2,n3){
+  if(n1>n2 && n1>n3) return n1 ;
+  else if(n2>n1 && n2>n3) return n2 ;
+  else return n3;
+  };
+  
+  function Checknumber() {
+      const num1 = parseInt(document.getElementById("no1").value);
+      const num2 = parseInt(document.getElementById("no2").value);
+      const num3 = parseInt(document.getElementById("no3").value);
+	  const result = lgnumber(num1,num2,num3);
+	  document.getElementById("output").innerText = "The largest number is " + result;
+    };
+ </script>
+</body>
+</html>
+
+<html>
+<head>
+  <title>Calculation</title>
+</head>
+<body>
+  <h2>Multiple of 2 numbers</h2>
+
+  <label for="num">Number 1 : </label>
+  <input type="number" id="n1" placeholder="Enter the Number 1 ">
+
+  <label for="num">Number 2 : </label>
+  <input type="number" id="n2" placeholder="Enter the Number 2">
+
+  <button type="button" onclick="Checknumber()">Check</button>
+
+  <div id="output"></div>
+  
+  <script>
+  
+  function mul(a,b){
+  return a*b
+  };
+  function Checknumber(){
+  const num1 = parseInt(document.getElementById("n1").value);
+  const num2 = parseInt(document.getElementById("n2").value);
+  const result = mul(num1,num2);
+  document.getElementById("output").innerText = "The multiple of 2 number is " + result;
+  };
+ </script>
+</body>
+</html>
+
+<html>
+<head>
+<title> </title>
+</head>
+<body>
+<h2>Reverse string</h2>
+<script>
+const reverseString = function(str){
+return str.split('').reverse().join('');
+};
+console.log(reverseString("Rakshana"));
+</script>
+</body>
+</html-->
+  

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ATM Withdrawal Simulation</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom right, #00c9ff, #92fe9d);
+      color: white;
+      text-align: center;
+      padding-top: 80px;
+      height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
+
+    .input-section {
+      margin-bottom: 20px;
+    }
+
+    input, button {
+      padding: 12px;
+      margin: 10px;
+      border-radius: 6px;
+      border: none;
+      font-size: 16px;
+    }
+
+    input {
+      width: 220px;
+    }
+
+    button {
+      background-color: #f9a825;
+      color: black;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #f57f17;
+    }
+
+    .icon {
+      font-size: 20px;
+      margin-right: 8px;
+      color: #ffcc00;
+    }
+
+    #output {
+      margin-top: 30px;
+      padding: 20px;
+      width: 80%;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      text-align: left;
+    }
+
+    .success {
+      color: #00ff99;
+    }
+
+    .fail {
+      color: #ff4d4d;
+    }
+
+    .info {
+      color: #ffff66;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🏛️ATM Withdrawal Simulation</h1>
+
+  <div class="input-section">
+    <label for="name">👤 Name : </label>
+    <input type="text" id="userName" placeholder="Enter your name"><br>
+
+    <label for="amt"> 💵 Amount : </label>
+    <input type="number" id="amount" placeholder="Enter amount"><br>
+
+    <button type="button" onclick="startWithdrawal()"> ➡️ Withdraw </button>
+  </div>
+
+  <div id="output"></div>
+
+  <script>
+    let balance = 5000;
+    const outputDiv = document.getElementById("output");
+
+    function showMessage(message, className) {
+      const p = document.createElement("p");
+      p.className = className;
+      p.innerHTML = message;
+      outputDiv.appendChild(p);
+    }
+
+    function clearOutput() {
+      outputDiv.innerHTML = "";
+    }
+
+    function withdrawMoney(user, amount) {
+      showMessage(`🧾 User <strong>'${user}'</strong> is trying to withdraw ₹${amount}...`, "info");
+
+      setTimeout(() => {
+        showMessage("⏳ Checking account balance...", "info");
+
+        if (balance >= amount) {
+          setTimeout(() => {
+            showMessage("✅ Sufficient balance available.", "success");
+
+            setTimeout(() => {
+              showMessage(`💸 Processing withdrawal of ₹${amount}...`, "info");
+              balance -= amount;
+
+              setTimeout(() => {
+                showMessage(`🎉 Withdrawal successful! <br><br>💰 Remaining Balance: ₹${balance}`, "success");
+              }, 1000);
+
+            }, 1000);
+
+          }, 1000);
+
+        } else {
+          setTimeout(() => {
+            showMessage("❌ Insufficient balance. Transaction declined.", "fail");
+          }, 1000);
+        }
+      }, 1000);
+    }
+
+    function startWithdrawal() {
+      clearOutput();
+      const user = document.getElementById("userName").value.trim();
+      const amount = parseInt(document.getElementById("amount").value);
+
+      if (!user || isNaN(amount) || amount <= 0) {
+        showMessage("⚠️ Please enter a valid name and amount.", "fail");
+        return;
+      }
+
+      withdrawMoney(user, amount);
+    }
+  </script>
+
+</body>
+</html>

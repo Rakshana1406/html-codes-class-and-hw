@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title> call back </title>
+</head>
+<body>
+<h2> Call Back </h2>
+<p id="p1"></p>
+<script>
+function display(para)
+{
+document.getElementById("p1").innerHTML += para + "<br>";
+}
+function f1(para)
+{
+display_("Rakshana");
+para();
+
+}
+function f2()
+{
+display_("Raguraman");
+}
+f1(f2);
+
+</script>
+</body>
+<html>

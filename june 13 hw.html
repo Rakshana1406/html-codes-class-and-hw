@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fitness Timer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+      background: linear-gradient(to right, #74ebd5, #ACB6E5);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #333;
+    }
+
+    .status {
+      font-size: 2rem;
+      margin: 20px 0;
+      font-weight: bold;
+      color: #222;
+    }
+
+    .timer {
+      font-size: 4rem;
+      color: #ff4081;
+    }
+
+    .controls {
+      margin-top: 30px;
+    }
+
+    button {
+      font-size: 1.2rem;
+      padding: 10px 20px;
+      margin: 0 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background-color: #ff4081;
+      color: white;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #e91e63;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🏋️‍♀️ Fitness Training App</h1>
+  <div class="status" id="status">Ready</div>
+  <div class="timer" id="timeDisplay">00</div>
+
+  <div class="controls">
+    <button onclick="startSession()">Start</button>
+    <button onclick="pauseSession()">Pause</button>
+    <button onclick="restartSession()">Restart</button>
+  </div>
+
+  <script>
+    let exerciseDuration = 30;
+    let restDuration = 10;
+    let intervalId = null;
+    let timeoutId = null;
+    let currentTime = exerciseDuration;
+    let isExercise = true;
+
+    const statusEl = document.getElementById("status");
+    const timeEl = document.getElementById("timeDisplay");
+
+    function updateTimeDisplay(time) {
+      timeEl.textContent = time < 10 ? "0" + time : time;
+    }
+
+    function startExercise() {
+      isExercise = true;
+      currentTime = exerciseDuration;
+      statusEl.textContent = "🏃‍♂️ Exercise";
+      updateTimeDisplay(currentTime);
+
+      intervalId = setInterval(() => {
+        currentTime--;
+        updateTimeDisplay(currentTime);
+        if (currentTime <= 0) {
+          clearInterval(intervalId);
+          startRest();
+        }
+      }, 1000);
+    }
+
+    function startRest() {
+      isExercise = false;
+      currentTime = restDuration;
+      statusEl.textContent = "😌 Rest";
+      updateTimeDisplay(currentTime);
+
+      timeoutId = setTimeout(() => {
+        startExercise();
+      }, restDuration * 1000);
+
+      // Countdown UI for rest (optional)
+      intervalId = setInterval(() => {
+        currentTime--;
+        updateTimeDisplay(currentTime);
+        if (currentTime <= 0) {
+          clearInterval(intervalId);
+        }
+      }, 1000);
+    }
+
+    function startSession() {
+      pauseSession(); // clear existing timers
+      startExercise();
+    }
+
+    function pauseSession() {
+      clearInterval(intervalId);
+      clearTimeout(timeoutId);
+      statusEl.textContent = "⏸ Paused";
+    }
+
+    function restartSession() {
+      pauseSession();
+      timeEl.textContent = "00";
+      statusEl.textContent = "🔄 Restarting...";
+      setTimeout(startExercise, 1000);
+    }
+  </script>
+</body>
+</html>

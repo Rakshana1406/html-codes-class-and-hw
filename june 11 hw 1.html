@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Virtual DJ Keyboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: white;
+      text-align: center;
+      padding-top: 50px;
+    }
+    .key {
+      font-size: 30px;
+      margin: 20px;
+      padding: 20px 40px;
+      background: #333;
+      border: none;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    #soundName {
+      margin-top: 40px;
+      font-size: 24px;
+      color: #0f0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎧 Virtual DJ Keyboard 🎧</h1>
+  <p>Press A, S, D, or F on your keyboard!</p>
+
+  <div id="soundName">Ready to play the Song</div>
+
+  <audio id="soundA" src="https://www.bgmringtones.com/wp-content/uploads/2024/08/Hey-Minnale-Amaran-BGM.mp3"></audio>
+  <audio id="soundS" src="https://www.bgmringtones.com/wp-content/uploads/2024/04/GOAT-Whistle-Podu-Bgm.mp3"></audio>
+  <audio id="soundD" src="https://www.bgmringtones.com/wp-content/uploads/2024/06/Usure-Neethane-Neethane-Ringtone.mp3"></audio>
+  <audio id="soundF" src="https://www.bgmringtones.com/wp-content/uploads/2022/11/Varisu-Amma-Humming.mp3"></audio>
+
+
+  <script>
+    const sounds = {
+      'A': { audioId: 'soundA', name: 'Hey Minale bgm from AMARAN' },
+      'S': { audioId: 'soundS', name: 'Whistle Podu bgm from GOAT' },
+      'D': { audioId: 'soundD', name: 'Usure Neethane bgm from RAAYAN' },
+      'F': { audioId: 'soundF', name: 'Soul of Varisu bgm from VARISU' }
+    };
+
+    document.addEventListener('keydown', (e) => {
+      const key = e.key.toUpperCase();
+      if (sounds[key]) {
+        const sound = document.getElementById(sounds[key].audioId);
+        sound.currentTime = 0; // restart if already playing
+        sound.play();
+        document.getElementById('soundName').textContent = `Playing: ${sounds[key].name}`;
+      }
+    });
+  </script>
+
+</body>
+</html>
